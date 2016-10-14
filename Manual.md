@@ -20,7 +20,7 @@ For command line options of each command, type sgrsea COMMAND -h
 ```
 
 ###Get count matrix from fastq files
-**sgRSEA count** can be used on single fastq file and multiple fastq files. When using multiple fastq files, a [design file](http://) containing design information should be provided.
+**sgRSEA count** can be used on single fastq file and multiple fastq files. When using multiple fastq files, a [design file](https://github.com/bchen4/sgrsea/wiki/Manual#design-file) containing design information should be provided.
 
 ```bash
 usage: sgrsea count [-h] [-i INFILE | -d DESIGNFILE] -o OUTFILE [-l LIBFILE]
@@ -122,7 +122,7 @@ Design file has to include all the essential columns (Please use exactly the sam
 
 Example
 ```
-filepath          sample lib                                 sublib  group     sgstart  sgstop  trim3
+filepath          sample lib                                sublib  group     sgstart  sgstop  trim3
 UA1_R1_001.fastq  SS_U1 Human_GeCKOv2_Library_A_3.uniq.txt  LibA    CONTROL   34       53      False
 UB1_R1_001.fastq  SS_U1 Human_GeCKOv2_Library_B_1.uniq.txt  LibB    CONTROL   36       55      False
 HA1_R1_001.fastq  SS_H1 Human_GeCKOv2_Library_A_3.uniq.txt  LibA    TREATMENT 42       61      False
@@ -131,3 +131,24 @@ HB1_R1_001.fastq  SS_H1 Human_GeCKOv2_Library_B_1.uniq.txt  LibB    TREATMENT 35
 
 In the above example, there are 1 treatment and 1 control. Library A and B are sequenced separately. For each sample, sgRNA positions are different. There is not 3 prime adaptor sequence provides so *trim3* columns are filled with "False".
 
+##Output
+
+###Count matrix (w/wo normalization)
+The count matrix will contain basic sgRNA, gene, sequence, sublib information with counts of each sample as an extra column.
+The normalization matrix will contain sgRNA, gene information, along with normalized counts of each sample as an extra column.
+
+###sgRSEA formatted matrix
+This matrix has four columns, sgRNA, Gene, treatment, control.
+If there are multiple comparisons, multiple files will be generated.
+
+###sgRSEA stattest output file 
+For each comparison, there will be a result file. Columns are:
+* Gene: name of the gene
+* sgcount: number of sgRNA per gene
+* NScore: normalized maxmean score
+* pos_p: p value for positive selection
+* pos_fdr: FDR for positive selection
+* pos_rank: gene rank for positive selection
+* neg_p: p value for negative selection
+* neg_fdr: FDR for negative selection
+* neg_rank: gene rank for negative selection
