@@ -1,10 +1,11 @@
 ##Run the program
 
 sgRSEA can be run on specific steps as well as fastq-to-result using a single command.
-[count](https://github.com/bchen4/sgrsea/wiki/Manual#get-count-matrix-from-fastq-files)               Get sgRNA count matrix
-[normalization](https://github.com/bchen4/sgrsea/wiki/Manual#normalize-sgrna-count-matrix)       Normalize sgRNA count matrix
-[reformat](https://github.com/bchen4/sgrsea/wiki/Manual#convert-data-matrix-to-sgrsea-input)            Reformat count table for sgRSEA stat test
-[stattest](https://github.com/bchen4/sgrsea/wiki/Manual#find-significant-genes-for-each-comparison)   
+
+* [count](https://github.com/bchen4/sgrsea/wiki/Manual#get-count-matrix-from-fastq-files)               Get sgRNA count matrix
+* [normalization](https://github.com/bchen4/sgrsea/wiki/Manual#normalize-sgrna-count-matrix)       Normalize sgRNA count matrix
+* [reformat](https://github.com/bchen4/sgrsea/wiki/Manual#convert-data-matrix-to-sgrsea-input)            Reformat count table for sgRSEA stat test
+* [stattest](https://github.com/bchen4/sgrsea/wiki/Manual#find-significant-genes-for-each-comparison)   
 
 ```
 sgRSEA: identify significant genes in CRISPR-Cas9 experiment
