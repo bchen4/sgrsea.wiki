@@ -8,10 +8,10 @@ sgRSEA: identify significant genes in CRISPR-Cas9 experiment
 positional arguments:
   {count,reformat,run,stattest,normalization}
     run                 Run the whole program from fastq to result
-    count               Get sgRNA count matrix
-    normalization       Normalize sgRNA count matrix
-    reformat            Reformat count table for sgRSEA stat test
-    stattest            Identify significant genes from normalized count table
+    [count](https://github.com/bchen4/sgrsea/wiki/Manual#get-count-matrix-from-fastq-files)               Get sgRNA count matrix
+    [normalization](https://github.com/bchen4/sgrsea/wiki/Manual#normalize-sgrna-count-matrix)       Normalize sgRNA count matrix
+    [reformat](https://github.com/bchen4/sgrsea/wiki/Manual#convert-data-matrix-to-sgrsea-input)            Reformat count table for sgRSEA stat test
+    [stattest](https://github.com/bchen4/sgrsea/wiki/Manual#find-significant-genes-for-each-comparison)            Identify significant genes from normalized count table
 
 optional arguments:
   -h, --help            show this help message and exit
