@@ -1,4 +1,4 @@
-##Usage
+##Run the program
 
 sgRSEA can be run on specific steps as well as fastq-to-result using a single command.
 
@@ -100,10 +100,34 @@ optional arguments:
                         Multiplier to generate background
 ```
 
-##Examples
+###Examples
 
 Run the suite:
 ```python
 sgrsea run -d ../test/fulldata/design.txt -o ../test/fulldata/testfull --multiplier 100 -t BR,DI -c UN,UN --split-lib
 ```
+
+##Design file
+When you are using the suite for your experiment, you need to prepare a design file.(For individual functionalities, you may not have to.)
+Design file has to include all the essential columns (Please use exactly the same column names, order does not matter):
+
+* **filepath**: The absolute path to the fastq file
+* **lib**: The absolute path of the library file. If there is no sublib, this column should has the same value across all rows
+* **sublib**: The sample for sublib. Eg: GeCKO_libA, GeCKO_libB. Use this when you sequence sublib separately
+* **sample**: Name of each sample. Note that don't include sublib information here 
+* **group**: This will be used as output prefix for each sample. Please DON'T use " ", "-" in the content
+* **sgstart**: The first nucleotide of sgRNA. 1-index
+* **sgstop**: The last nucleotide of sgRNA. 1-index
+* **trim3**: Sequence pattern of the 3' adaptor. Usually 5~7nt. If provided, the program will look for perfect match of this pattern in fastq sequence. The last match and all nucleotides after that will be trimmed. If you don't need this, put "NA" in the design file
+
+Example
+```
+filepath          sample lib                                 sublib  group     sgstart  sgstop  trim3
+UA1_R1_001.fastq  SS_U1 Human_GeCKOv2_Library_A_3.uniq.txt  LibA    CONTROL   34       53      False
+UB1_R1_001.fastq  SS_U1 Human_GeCKOv2_Library_B_1.uniq.txt  LibB    CONTROL   36       55      False
+HA1_R1_001.fastq  SS_H1 Human_GeCKOv2_Library_A_3.uniq.txt  LibA    TREATMENT 42       61      False
+HB1_R1_001.fastq  SS_H1 Human_GeCKOv2_Library_B_1.uniq.txt  LibB    TREATMENT 35       54      False
+```
+
+In the above example, there are 1 treatment and 1 control. Library A and B are sequenced separately. For each sample, sgRNA positions are different. There is not 3 prime adaptor sequence provides so *trim3* columns are filled with "False".
 
