@@ -132,9 +132,12 @@ sgrsea reformat -i normalized_matrix -d design.txt -t Heat,Cold,Dry -c Ctrl,Ctrl
 sgrsea stattest -i matrix -o output
 ```
 
-##Design file
+##Input
+
+###Design file
 When you are using the suite for your experiment, you need to prepare a design file.(For individual functionalities, you may not have to.)
-Design file has to include all the essential columns (Please use exactly the same column names, order does not matter):
+Design file has to include all the essential columns (Please use exactly the same column names, order does not matter)
+Use **tab** as delimiter.
 
 * **filepath**: The absolute path to the fastq file
 * **lib**: The absolute path of the library file. If there is no sublib, this column should has the same value across all rows
@@ -158,6 +161,23 @@ Example
 
 
 In this example, there are 1 treatment and 1 control. Library A and B are sequenced separately. For each sample, sgRNA positions are different. There is not 3 prime adaptor sequence provides so *trim3* columns are filled with "False".
+
+###Library file
+Library file has 3 columns: *sgRNA*, *Gene*, *Sequence*. The order of the columns doesn't matter. Please make sure the column names are exactly as mentioned. Use **tab** as delimiter.
+
+Example
+|Gene | sgRNA |Sequence|
+|---|---|---|
+|A1BG | HGLibA_00001 | GTCGCTGAGCTCCGATTCGA |
+|A1BG | HGLibA_00002 | ACCTGTAGTTGCCGGCGTGC |
+|A1BG | HGLibA_00003 | CGTCAGCGTCACATTGGCCA |
+|A1CF | HGLibA_00004 | CGCGCACTGGTCCAGCGCAC |
+|A1CF | HGLibA_00005 | CCAAGCTATATCCTGTGCGC |
+|A1CF | HGLibA_00006 | AAGTTGCTTGATTGCATTCT |
+|A2M | HGLibA_00007  | CGCTTCTTAAATTCTTGGGT |
+|A2M | HGLibA_00008 | TCACAGCGAAGGCGACACAG |
+|A2M | HGLibA_00009 | CAAACTCCTTCATCCAAGTC |
+
 
 ##Output
 
