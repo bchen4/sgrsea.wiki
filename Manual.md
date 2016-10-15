@@ -109,7 +109,27 @@ optional arguments:
 
 Run the suite:
 ```python
-sgrsea run -d ../test/fulldata/design.txt -o ../test/fulldata/testfull --multiplier 100 -t BR,DI -c UN,UN --split-lib
+#Run the suite from fastq to final results
+sgrsea run -d design_file -o my_experiment
+
+#Get the count for single fastq file
+sgrsea count -i my_fastq -o output -l sgRNA_lib 
+
+#Get the count matrix of multiple fastq file and generate a matrix
+sgrsea count -d design.txt -o output_prefix
+
+#Normalize the count matrix
+sgrsea normalization -i count_matrix --ormalize-method total -o outputfile
+
+#Normalize the count matrix. There are sub-libs sequenced separately
+sgrsea normalization -i count_matrix --ormalize-method total -o outputfile --split-lib
+
+#Reformat the matrix into sgRSEA 4-column matrix. 
+#-t and -c values MUST match group content of the design file
+sgrsea reformat -i normalized_matrix -d design.txt -t Heat,Cold,Dry -c Ctrl,Ctrl,Ctrl -o output_prefix --collapse-replicates auto
+
+#Stattest on normalized and formatted matrix
+sgrsea stattest -i matrix -o output
 ```
 
 ##Design file
