@@ -146,13 +146,14 @@ Design file has to include all the essential columns (Please use exactly the sam
 * **trim3**: Sequence pattern of the 3' adaptor. Usually 5~7nt. If provided, the program will look for perfect match of this pattern in fastq sequence. The last match and all nucleotides after that will be trimmed. If you don't need this, put "NA" in the design file
 
 Example
-```
-filepath          sample lib                                sublib  group     sgstart  sgstop  trim3
-UA1_R1_001.fastq  SS_U1 Human_GeCKOv2_Library_A_3.uniq.txt  LibA    CONTROL   34       53      False
-UB1_R1_001.fastq  SS_U1 Human_GeCKOv2_Library_B_1.uniq.txt  LibB    CONTROL   36       55      False
-HA1_R1_001.fastq  SS_H1 Human_GeCKOv2_Library_A_3.uniq.txt  LibA    TREATMENT 42       61      False
-HB1_R1_001.fastq  SS_H1 Human_GeCKOv2_Library_B_1.uniq.txt  LibB    TREATMENT 35       54      False
-```
+
+|filepath      |    sample lib           |                     sublib | group   |  sgstart | sgstop  |trim3|
+!----|---|---|---|---|---|---|
+|UA1.fastq | GeCKOv2_Library_A.txt | LibA  |  CONTROL  | 34  |     53 |     False |
+|UB1.fastq | GeCKOv2_Library_B.txt | LibB  |  CONTROL  | 36   |    55 |     False |
+|HA1.fastq | GeCKOv2_Library_A.txt | LibA  |  TREATMENT | 42   |    61 |     False |
+|HB1.fastq | GeCKOv2_Library_B.txt | LibB  |  TREATMENT |35     |  54   |   False |
+
 
 In the above example, there are 1 treatment and 1 control. Library A and B are sequenced separately. For each sample, sgRNA positions are different. There is not 3 prime adaptor sequence provides so *trim3* columns are filled with "False".
 
