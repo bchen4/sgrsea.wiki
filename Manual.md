@@ -166,6 +166,7 @@ In this example, there are 1 treatment and 1 control. Library A and B are sequen
 Library file has 3 columns: *sgRNA*, *Gene*, *Sequence*. The order of the columns doesn't matter. Please make sure the column names are exactly as mentioned. Use **tab** as delimiter.
 
 Example
+
 |Gene | sgRNA |Sequence|
 |---|---|---|
 |A1BG | HGLibA_00001 | GTCGCTGAGCTCCGATTCGA |
