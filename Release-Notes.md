@@ -1,4 +1,5 @@
-sgRSEA v0.0.2 
+sgRSEA v0.0.2 (10-18-2016)
 * Fixed module imports
-* Added version variable
-* Performance improvement (pandas.groupby -> numpy vector)
+* Performance improvement
+
+sgRSEA v0.0.1 (10-10-2016)
