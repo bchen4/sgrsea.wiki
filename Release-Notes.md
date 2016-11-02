@@ -1,5 +1,7 @@
 sgRSEA v0.0.3 (11-02-2016)
 * Add median normalization
+* Change former total normalization to CPM normalization
+* Current total normalization has a smooth factor so the number of total reads after normalization won't change too much
 
 sgRSEA v0.0.2 (10-19-2016)
 * Fixed module imports
