@@ -212,6 +212,7 @@ Example
 
 
 In this example, there are 1 treatment and 1 control. Library A and B are sequenced separately. For each sample, sgRNA positions are different. There is not 3 prime adaptor sequence provides so *trim3* columns are filled with "False".
+You can [Download Example](https://github.com/bchen4/sgrsea/blob/master/design_example.txt) and open it in Excel as a template for your own design file.
 
 ###Library file
 Library file has 3 columns: *sgRNA*, *Gene*, *Sequence*. The order of the columns doesn't matter. Please make sure the column names are exactly as mentioned. Use **tab** as delimiter.
