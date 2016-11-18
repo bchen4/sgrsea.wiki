@@ -1,3 +1,6 @@
+sgRSEA v0.0.3 (11-18-2016)
+* Fix run function in stattest
+
 sgRSEA v0.0.3 (11-02-2016)
 * Add median normalization
 * Change former total normalization to CPM normalization
