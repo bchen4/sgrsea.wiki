@@ -1,3 +1,9 @@
+sgRSEA v0.04
+* Remove some comment
+* Add verbose parameter
+* Fix a bug in reformat count table
+* Add limit of workers
+
 sgRSEA v0.0.3 (11-18-2016)
 * Fix run function in stattest
 
