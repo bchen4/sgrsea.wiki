@@ -211,7 +211,7 @@ Example
 |HB1.fastq | GeCKOv2_Library_B.txt | LibB  |  TREATMENT |35     |  54   |   False |
 
 
-In this example, there are 1 treatment and 1 control. Library A and B are sequenced separately. For each sample, sgRNA positions are different. There is not 3 prime adaptor sequence provides so *trim3* columns are filled with "False".
+In this example, there are 1 treatment and 1 control. Library A and B are sequenced separately. For each sample, sgRNA positions are different. There is not 3 prime adaptor sequence provides so *trim3* columns are filled with "False". If 3 prime adaptor overrides sgstop, fill the 'sgstop' column with "-1".
 You can [Download Example](https://github.com/bchen4/sgrsea/blob/master/design_example.txt) and open it in Excel as a template for your own design file.
 
 ###Library file
