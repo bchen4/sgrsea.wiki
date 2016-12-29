@@ -1,4 +1,4 @@
-sgRSEA v0.05 (12-2--2-16)
+sgRSEA v0.05 (12-29-2016)
 * Remove some comment
 * Fix a bug in reformat count table
 * Add limit of workers
