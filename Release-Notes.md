@@ -1,3 +1,6 @@
+sgRSEA v0.06 (02-06-2017)
+* Upgrade sgcount so fasta and fastq.gz can be accepted
+
 sgRSEA v0.05 (12-29-2016)
 * Remove some comment
 * Fix a bug in reformat count table
