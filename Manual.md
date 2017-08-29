@@ -1,4 +1,4 @@
-##Run the program
+## Run the program
 
 sgRSEA can be run on specific steps as well as fastq-to-result using a single command.
 
@@ -27,7 +27,7 @@ optional arguments:
 For command line options of each command, type sgrsea COMMAND -h
 ```
 
-###Get count matrix from fastq files
+### Get count matrix from fastq files
 **sgRSEA count** can be used on single fastq file and multiple fastq files. When using multiple fastq files, a [design file](https://github.com/bchen4/sgrsea/wiki/Manual#design-file) containing design information should be provided.
 
 ```bash
@@ -50,7 +50,7 @@ optional arguments:
                         following sequence will be removed
 ```
 
-###Normalize sgRNA count matrix
+### Normalize sgRNA count matrix
 
 ```bash
 usage: sgrsea normalization [-h] -i INFILE
@@ -68,7 +68,7 @@ optional arguments:
   --split-lib           Lib A and B are sequenced separately
 ```
 
-###Convert data matrix to sgRSEA input
+### Convert data matrix to sgRSEA input
 
 sgRSEA takes a data matrix with 4 columns: sgRNA, Gene, treatment, control.
 **sgreas reformat** to collapse replicates and make multiple input files for *stattest* if there are more than 1 comparison needed to be done accroding to the design file.
@@ -93,7 +93,7 @@ optional arguments:
                         Way to collapse replicates
 ```
 
-###Find significant genes for each comparison
+### Find significant genes for each comparison
 
 ```bash
 usage: sgrsea stattest [-h] -i INFILE -o OUTFILE --multiplier MULTIPLIER
@@ -108,7 +108,7 @@ optional arguments:
                         Multiplier to generate background
 ```
 
-###Run the whole package
+### Run the whole package
 ```python
 usage: sgrsea run [-h] [-i INFILE | -d DESIGNFILE] -o OUTFILE [-l LIBFILE]
                     [--sgstart SGSTART] [--sgstop SGSTOP] [--trim3 TRIM3]
@@ -154,38 +154,38 @@ optional arguments:
 For command line options of each command, type % COMMAND -h
 ```
 
-###Examples
+### Examples
 
 Run the suite:
 ```python
 #Run the suite from fastq to final results
 sgrsea run -d design_file -o my_experiment
 
-#Get the count for single fastq file
+# Get the count for single fastq file
 sgrsea count -i my_fastq -o output -l sgRNA_lib 
 
-#Get the count matrix of multiple fastq file and generate a matrix
+# Get the count matrix of multiple fastq file and generate a matrix
 sgrsea count -d design.txt -o output_prefix
 
-#Normalize the count matrix
+# Normalize the count matrix
 sgrsea normalization -i count_matrix --ormalize-method total -o outputfile
 
-#Normalize the count matrix. There are sub-libs sequenced separately
+# Normalize the count matrix. There are sub-libs sequenced separately
 sgrsea normalization -i count_matrix --ormalize-method total -o outputfile --split-lib
 
-#Reformat the matrix into sgRSEA 4-column matrix. 
-#-t and -c values MUST match group content of the design file
+# Reformat the matrix into sgRSEA 4-column matrix. 
+# -t and -c values MUST match group content of the design file
 sgrsea reformat -i normalized_matrix -d design.txt -t Heat,Cold,Dry -c Ctrl,Ctrl,Ctrl -o output_prefix --collapse-replicates auto
-#If you only have two group, you can use indexes (first data column is 0) for control and treatment, and you don't need a design file
+# If you only have two group, you can use indexes (first data column is 0) for control and treatment, and you don't need a design file
 sgrsea reformat -i normalized_matrix -t 0,1 -c 2,3 -o output_prefix --collapse-replicates auto
 
-#Stattest on normalized and formatted matrix
+# Stattest on normalized and formatted matrix
 sgrsea stattest -i matrix -o output
 ```
 
-##Input
+## Input
 
-###Design file
+### Design file
 When you are using the suite for your experiment, you need to prepare a design file.(For individual functionalities, you may not have to.)
 Design file has to include all the essential columns (Please use exactly the same column names, order does not matter)
 Use **tab** as delimiter.
@@ -214,7 +214,7 @@ Example
 In this example, there are 1 treatment and 1 control. Library A and B are sequenced separately. For each sample, sgRNA positions are different. There is not 3 prime adaptor sequence provides so *trim3* columns are filled with "False". If 3 prime adaptor overrides sgstop, fill the 'sgstop' column with "-1".
 You can [Download Example](https://github.com/bchen4/sgrsea/blob/master/design_example.txt) and open it in Excel as a template for your own design file.
 
-###Library file
+### Library file
 Library file has 3 columns: *sgRNA*, *Gene*, *Sequence*. The order of the columns doesn't matter. Please make sure the column names are exactly as mentioned. Use **tab** as delimiter.
 
 Example
@@ -232,17 +232,17 @@ Example
 |A2M | HGLibA_00009 | CAAACTCCTTCATCCAAGTC |
 
 
-##Output
+## Output
 
-###Count matrix (w/wo normalization)
+### Count matrix (w/wo normalization)
 The count matrix will contain basic sgRNA, gene, sequence, sublib information with counts of each sample as an extra column.
 The normalization matrix will contain sgRNA, gene information, along with normalized counts of each sample as an extra column.
 
-###sgRSEA formatted matrix
+### sgRSEA formatted matrix
 This matrix has four columns, sgRNA, Gene, treatment, control.
 If there are multiple comparisons, multiple files will be generated.
 
-###sgRSEA stattest output file 
+### sgRSEA stattest output file 
 For each comparison, there will be a result file. Columns are:
 * Gene: name of the gene
 * sgcount: number of sgRNA per gene
