@@ -1,3 +1,6 @@
+sgRSEA v1.0 (08-29-2017)
+* Added Geomean for collapse replicates
+
 sgRSEA v0.06 (02-06-2017)
 * Upgrade sgcount so fasta and fastq.gz can be accepted
 
